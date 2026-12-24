@@ -1,4 +1,4 @@
-for (const a of document.querySelectorAll("[data-baixar]")) a.href = BAIXAR;
+for (const a of document.querySelectorAll("[data-baixar]")) a.href = BAIXAR[a.dataset.baixar];
 if (sessao.ler()) document.querySelector(".acoes .bt2").textContent = "Minha conta";
 api("GET", "/api/ranking").then(({ ranking }) => {
   $("rk-aviso").textContent = ranking.length ? "Recorde de cada conta. Atualiza quando o jogador termina uma partida." : "Ninguém no ranking ainda. O primeiro recorde pode ser seu.";
