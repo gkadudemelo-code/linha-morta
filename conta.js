@@ -23,7 +23,7 @@ function perfil(c) {
   mostrar("perfil");
 }
 ligar(document.querySelector("#t-entrar form"), async () => entrou(await api("POST", "/api/entrar", { email: $("e-email").value, senha: $("e-senha").value })));
-ligar(document.querySelector("#t-criar form"), async () => { const r = await api("POST", "/api/criar", { email: $("c-email").value, apelido: $("c-apelido").value, senha: $("c-senha").value, termo: VERSAO_TERMO }); entrou(r); avisar("Conta criada. Use o mesmo e-mail e senha dentro do jogo."); });
+ligar(document.querySelector("#t-criar form"), async () => { const r = await api("POST", "/api/criar", { email: $("c-email").value, apelido: $("c-apelido").value, senha: $("c-senha").value, termo: VERSAO_TERMO }); entrou(r); avisar("Conta criada. No jogo, abra Entrar e use o mesmo e-mail (ou apelido) e a mesma senha."); });
 ligar($("f-pedir"), async () => { await api("POST", "/api/esqueci", { email: $("s-email").value }); avisar(""); $("f-pedir").hidden = true; $("f-codigo").hidden = false; $("s-codigo").focus(); });
 ligar($("f-codigo"), async () => { entrou(await api("POST", "/api/redefinir", { email: $("s-email").value, codigo: $("s-codigo").value, senha: $("s-senha").value })); avisar("Senha trocada. Os outros aparelhos vão pedir para entrar de novo."); });
 ligar($("f-apelido"), async () => { perfil((await api("POST", "/api/apelido", { apelido: $("a-apelido").value })).conta); avisar("Apelido trocado."); });
@@ -31,6 +31,11 @@ ligar($("f-senha"), async () => { await api("POST", "/api/senha", { atual: $("a-
 $("a-ranking").addEventListener("change", async (e) => { const v = e.target.checked; try { await api("POST", "/api/ranking", { aparecer: v }); avisar(v ? "Seu recorde aparece no ranking." : "Você saiu do ranking."); } catch (x) { e.target.checked = !v; avisar(x.message, true); } });
 $("sair").addEventListener("click", async () => { try { await api("POST", "/api/sair", {}); } catch {} sessao.por(""); trocarBarra("entrar"); mostrar("entrar"); avisar("Você saiu da conta."); });
 ligar($("f-apagar"), async () => { if (!confirm("Apagar a conta e todo o progresso? Não dá para desfazer.")) return; await api("POST", "/api/apagar", { senha: $("a-apagar").value }); sessao.por(""); trocarBarra("criar"); mostrar("criar"); avisar("Conta apagada."); });
+for (const s of document.querySelectorAll("input[type=password]")) { // botão de ver a senha
+  const l = no("span", null, "comver"), b = no("button", "Ver", "ver"); b.type = "button"; b.setAttribute("aria-label", "Ver a senha"); s.replaceWith(l); l.append(s, b);
+  const pinta = (v) => { s.type = v ? "text" : "password"; b.textContent = v ? "Esconder" : "Ver"; b.setAttribute("aria-label", v ? "Esconder a senha" : "Ver a senha"); };
+  b.addEventListener("click", () => { pinta(s.type === "password"); s.focus(); }); s.form.addEventListener("submit", () => pinta(false));
+}
 addEventListener("hashchange", () => { if (location.hash && !sessao.ler()) { avisar(""); $("f-pedir").hidden = false; $("f-codigo").hidden = true; mostrar(daBarra()); } });
 (async () => {
   if (location.hash === "#senha" || !sessao.ler()) return mostrar(daBarra());
