@@ -17,7 +17,7 @@ function perfil(c) {
   const d = c.dados || { moedas: 0, melhorias: {}, skins: ["sobrevivente"], skin: "sobrevivente", recorde_dias: 0, partidas: 0 };
   $("p-apelido").textContent = c.apelido; $("p-email").textContent = c.email; $("a-apelido").value = c.apelido; $("a-ranking").checked = c.no_ranking;
   const s = Object.hasOwn(CATALOGO.skins, d.skin) ? d.skin : "sobrevivente"; $("p-skin").src = "img/skin_" + s + ".png"; $("p-skin").alt = CATALOGO.skins[s].nome;
-  $("p-num").replaceChildren(...[["Moedas", d.moedas], ["Recorde", dias(d.recorde_dias)], ["Partidas", d.partidas], ["Roupas", d.skins.length + " de " + Object.keys(CATALOGO.skins).length]].map(([a, b]) => { const x = no("div"); x.append(no("dt", a), no("dd", b)); return x; }));
+  $("p-num").replaceChildren(...[["Moedas", d.moedas], ["Recorde", dias(d.recorde_dias)], ["Partidas", d.partidas], ["Roleta", c.vitorias === 1 ? "1 vitória" : (c.vitorias || 0) + " vitórias"], ["Roupas", d.skins.length + " de " + Object.keys(CATALOGO.skins).length]].map(([a, b]) => { const x = no("div"); x.append(no("dt", a), no("dd", b)); return x; }));
   $("p-skins").replaceChildren(...Object.entries(CATALOGO.skins).map(([k, v]) => { const tem = d.skins.includes(k), l = no("li", null, tem ? "" : "falta"), i = no("img"); i.src = "img/skin_" + k + ".png"; i.alt = ""; i.width = 230; i.height = 200; l.append(i, no("b", v.nome), no("span", k === d.skin ? "Em uso" : tem ? "Sua" : v.segredo ? "Secreta" : v.preco + " moedas")); return l; }));
   $("p-melhorias").replaceChildren(...Object.entries(CATALOGO.melhorias).map(([k, v]) => { const l = no("li"); l.append(no("span", v.nome), no("span", (d.melhorias[k] || 0) + " de " + v.max)); return l; }));
   mostrar("perfil");
